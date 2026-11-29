@@ -1,0 +1,15 @@
+Photobooth - composants tiers
+
+digiCamControl (installé en option par l'installeur)
+  Logiciel libre de pilotage d'appareils photo. Licence MIT.
+  Sources et licence : https://github.com/dukus/digiCamControl
+  Le texte de sa licence est installé à côté de ce fichier (digiCamControl-LICENSE.txt) quand digiCamControl est embarqué.
+
+Qt for Python (PySide6) / Qt - LGPL v3 - https://www.qt.io/qt-for-python
+Pillow - licence HPND - https://python-pillow.org
+OpenCV (opencv-python) - Apache 2.0 - https://opencv.org
+requests - Apache 2.0 - https://requests.readthedocs.io
+qrcode - BSD - https://github.com/lincolnloop/python-qrcode
+pywin32 - PSF - https://github.com/mhammond/pywin32
+
+Les sources et licences complètes de ces composants sont disponibles sur les sites indiqués.

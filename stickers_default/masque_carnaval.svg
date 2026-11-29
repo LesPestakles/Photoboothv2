@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="160" viewBox="0 0 330 160">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e44ad"/><stop offset="1" stop-color="#4a1d6e"/></linearGradient></defs>
+
+<path fill-rule="evenodd" d="M8 74 Q8 30 62 38 Q112 46 165 62 Q218 46 268 38 Q322 30 322 74 Q312 134 252 126 Q202 118 180 82 Q165 72 150 82 Q128 118 78 126 Q18 134 8 74Z M50 78 Q54 54 88 58 Q122 64 130 82 Q116 106 84 106 Q48 102 50 78Z M280 78 Q276 54 242 58 Q208 64 200 82 Q214 106 246 106 Q282 102 280 78Z" fill="url(#g)" stroke="#e0b030" stroke-width="5" stroke-linejoin="round"/>
+<path d="M20 70 Q60 52 110 70 M310 70 Q270 52 220 70" stroke="#e0b030" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>
+<g fill="#e0b030"><circle cx="150" cy="44" r="6"/><circle cx="165" cy="40" r="6"/><circle cx="180" cy="44" r="6"/><circle cx="30" cy="104" r="5"/><circle cx="300" cy="104" r="5"/></g>
+</svg>
