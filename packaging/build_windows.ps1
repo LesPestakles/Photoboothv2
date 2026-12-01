@@ -1,5 +1,5 @@
 # Construit l'installeur Windows tout-en-un : Photobooth + (option) digiCamControl.
-# À lancer sur un PC Windows 10/11 avec Python 3.12 et Inno Setup 6.3+ :
+# À lancer sur un PC Windows 10/11 avec Python 3.12 et Inno Setup 6 :
 #     powershell -ExecutionPolicy Bypass -File packaging\build_windows.ps1
 # Options : -NoDigiCam (sans embarquer digiCamControl)   -Version 1.2.0   -DigiCamVersion 2.1.7.0
 #           -DigiCamUrl <url>  : adresse directe de l'installeur de digiCamControl (ex. un fichier de votre « Release » GitHub)
@@ -18,6 +18,7 @@ $ErrorActionPreference = "Stop"
 Set-Location (Split-Path -Parent $PSScriptRoot)
 
 if (-not $Version) { $Version = (python -c "from version import __version__ as v; print(v)").Trim() }
+if ($Version -notmatch '^\d+(\.\d+){1,3}$') { throw "Numéro de version invalide : '$Version' (attendu : 1.0.0)" }
 Write-Host "== Photobooth $Version ==" -ForegroundColor Cyan
 
 Write-Host "== Environnement Python ==" -ForegroundColor Cyan
@@ -73,7 +74,7 @@ if (-not $NoDigiCam) {
 
 Write-Host "== PyInstaller ==" -ForegroundColor Cyan
 & $py -m PyInstaller --noconfirm --clean --distpath dist --workpath build\pyi packaging\photobooth.spec
-if (-not (Test-Path "dist\Photobooth\Photobooth.exe")) { throw "PyInstaller n'a pas produit dist\Photobooth\Photobooth.exe" }
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path "dist\Photobooth\Photobooth.exe")) { throw "PyInstaller a échoué (code $LASTEXITCODE)" }
 
 Write-Host "== Autotest de la version gelée ==" -ForegroundColor Cyan
 $env:PHOTOBOOTH_DATA = (Join-Path (Get-Location) "build\selftest-data")
@@ -88,6 +89,8 @@ Write-Host "== Inno Setup ==" -ForegroundColor Cyan
 $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $iscc) { throw "Inno Setup 6 introuvable (jrsoftware.org/isdl.php, ou : choco install innosetup)" }
 & $iscc "/DAppVersion=$Version" @bundle packaging\installer.iss
+if ($LASTEXITCODE -ne 0) { throw "Inno Setup a échoué (code $LASTEXITCODE) : voir les lignes « Error on line … » ci-dessus. Installeur NON construit." }
+if (-not (Test-Path "dist-installer\Photobooth-Setup-$Version.exe")) { throw "L'installeur attendu est introuvable : dist-installer\Photobooth-Setup-$Version.exe" }
 
 Write-Host ""
 Write-Host "Installeur prêt : dist-installer\Photobooth-Setup-$Version.exe" -ForegroundColor Green
