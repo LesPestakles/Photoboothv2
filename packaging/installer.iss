@@ -1,6 +1,7 @@
-; Installeur Windows de Photobooth (Inno Setup 6.3 ou plus récent).
+; Installeur Windows de Photobooth (Inno Setup 6).
+; Les donnees (reglages, evenements, photos) vivent dans Documents\Photobooth : la desinstallation n'y touche pas.
 ; Construction : voir packaging/build_windows.ps1  (ISCC /DAppVersion=1.0.0 [/DBundleDigiCam] packaging\installer.iss)
-; /DBundleDigiCam : embarque l'installeur officiel de digiCamControl (téléchargé par build_windows.ps1 dans build\).
+; /DBundleDigiCam : embarque l'installeur officiel de digiCamControl (telecharge par build_windows.ps1 dans build\).
 
 #ifndef AppVersion
   #define AppVersion "1.0.0"
@@ -24,8 +25,8 @@ Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 PrivilegesRequired=admin
-ArchitecturesAllowed=x64compatible
-ArchitecturesInstallIn64BitMode=x64compatible
+ArchitecturesAllowed=x64
+ArchitecturesInstallIn64BitMode=x64
 
 [Languages]
 Name: "french"; MessagesFile: "compiler:Languages\French.isl"
@@ -62,4 +63,3 @@ begin
   Result := not DirExists(ExpandConstant('{commonpf32}\digiCamControl')) and
             not DirExists(ExpandConstant('{commonpf}\digiCamControl'));
 end;
-; Les données (réglages, événements, photos) vivent dans Documents\Photobooth : la désinstallation n'y touche pas.
