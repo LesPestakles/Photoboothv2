@@ -31,11 +31,16 @@ jobs:
           if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
       - name: Construire l'installeur
         shell: pwsh
+        env:
+          BUNDLE_DIGICAM: ${{ github.event.inputs.bundle_digicam }}
+          DIGICAM_URL: ${{ github.event.inputs.digicam_url }}
         run: |
-          $extra = @()
-          if ("${{ github.event.inputs.bundle_digicam }}" -eq "false") { $extra += "-NoDigiCam" }
-          if ("${{ github.event.inputs.digicam_url }}" -ne "") { $extra += @("-DigiCamUrl", "${{ github.event.inputs.digicam_url }}") }
-          ./packaging/build_windows.ps1 @extra
+          # Options NOMMÉES : une table (@params). Une liste (@extra) serait transmise comme valeurs positionnelles
+          # et "-NoDigiCam" deviendrait le numéro de version.
+          $params = @{}
+          if ($env:BUNDLE_DIGICAM -eq "false") { $params["NoDigiCam"] = $true }
+          if ($env:DIGICAM_URL) { $params["DigiCamUrl"] = $env:DIGICAM_URL }
+          ./packaging/build_windows.ps1 @params
       - uses: actions/upload-artifact@v4
         with:
           name: Photobooth-Setup
